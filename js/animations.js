@@ -215,8 +215,20 @@
       gsap.ticker.lagSmoothing(300, 16);
     }
 
-    gsap.set(".reveal", { autoAlpha: 0, y: 18 });
-    ScrollTrigger.batch(".reveal", {
+    // Footer must never depend on ScrollTrigger — Lenis + content-visibility
+    // often miss onEnter for bottom-of-page reveals (needed multiple refreshes).
+    const footerAlwaysOn = gsap.utils.toArray(".site-footer__cta, .site-footer__rail");
+    if (footerAlwaysOn.length) {
+      gsap.set(footerAlwaysOn, { autoAlpha: 1, y: 0, clearProps: "transform" });
+      footerAlwaysOn.forEach((el) => el.classList.add("is-visible"));
+    }
+
+    const revealEls = gsap.utils
+      .toArray(".reveal")
+      .filter((el) => !el.closest(".site-footer"));
+
+    gsap.set(revealEls, { autoAlpha: 0, y: 18 });
+    ScrollTrigger.batch(revealEls, {
       start: "top 92%",
       once: true,
       onEnter: (batch) => {
@@ -233,6 +245,43 @@
         });
       },
     });
+
+    function refreshReveals() {
+      if (typeof lenis?.resize === "function") lenis.resize();
+      ScrollTrigger.refresh();
+      // Catch any reveals already in view after layout settled
+      revealEls.forEach((el) => {
+        if (el.classList.contains("is-visible")) return;
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight * 0.96) {
+          gsap.to(el, {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.4,
+            ease: "power2.out",
+            overwrite: true,
+            onStart() {
+              el.classList.add("is-visible");
+            },
+          });
+        }
+      });
+    }
+
+    window.addEventListener("load", () => {
+      window.setTimeout(refreshReveals, 80);
+      window.setTimeout(refreshReveals, 480);
+    });
+    if (document.body.classList.contains("is-ready")) {
+      window.setTimeout(refreshReveals, 120);
+    } else {
+      const readyWatch = new MutationObserver(() => {
+        if (!document.body.classList.contains("is-ready")) return;
+        readyWatch.disconnect();
+        window.setTimeout(refreshReveals, 120);
+      });
+      readyWatch.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    }
 
     const contactPanel = document.querySelector("[data-contact-panel]");
     if (contactPanel && !contactPanel.classList.contains("is-in")) {
