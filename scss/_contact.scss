@@ -345,7 +345,11 @@
     .section-title {
       max-width: 11.5ch;
       letter-spacing: -0.035em;
-      color: #f7f8fc;
+
+      // Keep moving metallic gradient — don't force solid white
+      &:not(.text-metallic) {
+        color: #f7f8fc;
+      }
     }
 
     .section-lead {
@@ -359,8 +363,8 @@
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
-    margin-top: clamp(1.75rem, 3vw, 2.35rem);
-    padding-top: 1.35rem;
+    margin-top: 1.1rem;
+    padding-top: 0.95rem;
     border-top: 1px solid rgba(160, 180, 230, 0.1);
   }
 
