@@ -236,38 +236,11 @@
 
     const contactPanel = document.querySelector("[data-contact-panel]");
     if (contactPanel && !contactPanel.classList.contains("is-in")) {
+      // Keep contact copy fully readable — never leave it half-faded
       const rises = contactPanel.querySelectorAll("[data-contact-rise]");
-      gsap.set(contactPanel, { autoAlpha: 0.55, y: 0, force3D: true });
-      if (rises.length) gsap.set(rises, { autoAlpha: 0.7, y: 0, force3D: true });
-
-      const contactTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: contactPanel,
-          start: "top 96%",
-          once: true,
-        },
-        defaults: { ease: "power2.out" },
-      });
-
-      contactTl.to(contactPanel, {
-        autoAlpha: 1,
-        duration: 0.4,
-        onStart() {
-          contactPanel.classList.add("is-in");
-        },
-      });
-
-      if (rises.length) {
-        contactTl.to(
-          rises,
-          {
-            autoAlpha: 1,
-            duration: 0.3,
-            stagger: 0.03,
-          },
-          "-=0.25"
-        );
-      }
+      gsap.set(contactPanel, { autoAlpha: 1, y: 0, force3D: true });
+      if (rises.length) gsap.set(rises, { autoAlpha: 1, y: 0, force3D: true });
+      contactPanel.classList.add("is-in");
     }
 
     const projectItems = gsap.utils.toArray(".projects__item");

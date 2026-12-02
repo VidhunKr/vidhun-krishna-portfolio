@@ -154,7 +154,7 @@
     transition: color 0.3s $ease;
 
     &::placeholder {
-      color: rgba(176, 190, 220, 0.45);
+      color: rgba(200, 212, 235, 0.72);
       font-family: $font-form;
       font-weight: 400;
       letter-spacing: 0.005em;
@@ -162,7 +162,7 @@
     }
 
     &:focus::placeholder {
-      color: rgba(176, 190, 220, 0.26);
+      color: rgba(200, 212, 235, 0.45);
       transform: translateX(2px);
     }
 
@@ -224,10 +224,9 @@
     border: 1px solid rgba(170, 195, 255, 0.16);
     border-radius: calc(#{$radius-xl} + 4px);
     background:
-      radial-gradient(ellipse 68% 52% at 92% 0%, rgba(110, 155, 255, 0.26), transparent 58%),
-      radial-gradient(ellipse 48% 42% at 6% 100%, rgba(196, 165, 116, 0.1), transparent 52%),
-      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(40, 55, 95, 0.35), transparent 70%),
-      linear-gradient(155deg, rgba(24, 28, 44, 0.96) 0%, rgba(10, 12, 20, 0.98) 55%, rgba(8, 10, 16, 0.99) 100%);
+      radial-gradient(ellipse 68% 52% at 92% 0%, rgba(110, 155, 255, 0.18), transparent 58%),
+      radial-gradient(ellipse 48% 42% at 6% 100%, rgba(196, 165, 116, 0.08), transparent 52%),
+      linear-gradient(155deg, #12151f 0%, #0a0c12 55%, #07080c 100%);
     padding: clamp(1.85rem, 4.2vw, 3.35rem);
     overflow: hidden;
     position: relative;
@@ -240,9 +239,9 @@
       0 0 0 1px rgba(91, 140, 255, 0.06),
       0 32px 70px rgba(0, 0, 0, 0.42),
       0 0 90px rgba(70, 120, 255, 0.1);
-    // Lighter blur — heavy backdrop-filter was hitching scroll through contact
-    backdrop-filter: blur(6px) saturate(120%);
-    -webkit-backdrop-filter: blur(6px) saturate(120%);
+    // Solid panel — particles stay behind, not punched through glass
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 
     // Soft edge rim
     &::before {
@@ -324,12 +323,13 @@
     .section-title {
       max-width: 11.5ch;
       letter-spacing: -0.035em;
+      color: #f7f8fc;
     }
 
     .section-lead {
       max-width: 32ch;
       margin-top: 0.85rem;
-      color: rgba(190, 200, 220, 0.78);
+      color: rgba(220, 228, 245, 0.92);
     }
   }
 
@@ -352,12 +352,12 @@
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(160, 175, 205, 0.62);
+      color: rgba(190, 205, 235, 0.88);
     }
 
     a,
     p {
-      color: #f2f4f8;
+      color: #ffffff;
       font-size: 1.05rem;
       font-weight: 500;
       letter-spacing: -0.015em;
@@ -384,9 +384,9 @@
     padding: 0.65rem 0.85rem;
     width: fit-content;
     border-radius: 999px;
-    border: 1px solid rgba(111, 191, 115, 0.18);
-    background: rgba(111, 191, 115, 0.06);
-    color: rgba(200, 215, 205, 0.88);
+    border: 1px solid rgba(111, 191, 115, 0.28);
+    background: rgba(111, 191, 115, 0.1);
+    color: rgba(230, 240, 232, 0.96);
     font-size: 0.78rem;
   }
 
@@ -416,13 +416,13 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(176, 190, 220, 0.72);
+      color: rgba(210, 222, 245, 0.92);
       padding-left: 0.2rem;
       transition: color 0.35s $ease;
     }
 
     &:focus-within label {
-      color: rgba(160, 190, 255, 0.95);
+      color: #c5d8ff;
     }
 
     &.has-error {
@@ -458,7 +458,7 @@
     position: relative;
     z-index: 6;
     font-size: 0.78rem;
-    color: rgba(150, 165, 195, 0.62);
+    color: rgba(205, 215, 235, 0.88);
     line-height: 1.55;
     letter-spacing: 0.01em;
 
