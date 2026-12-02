@@ -88,6 +88,11 @@
     display: none !important;
   }
 
+  .contact__web {
+    width: min(48%, 170px);
+    opacity: 0.34;
+  }
+
   .reveal {
     transition-duration: 0.35s;
     transform: translateY(10px);

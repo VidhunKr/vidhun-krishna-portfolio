@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" width="320" height="400" fill="none" aria-hidden="true">
+  <!-- Full corner cobweb — spokes + rings flush to top-right -->
+  <g transform="translate(320 0)" stroke="#f5f7fc" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Radial spokes (0° → 90°) -->
+    <g stroke-width="1.65" opacity="1">
+      <path d="M0 0 L-310 0"/>
+      <path d="M0 0 L-305 55"/>
+      <path d="M0 0 L-285 110"/>
+      <path d="M0 0 L-250 160"/>
+      <path d="M0 0 L-200 205"/>
+      <path d="M0 0 L-140 240"/>
+      <path d="M0 0 L-75 265"/>
+      <path d="M0 0 L-20 285"/>
+      <path d="M0 0 L0 300"/>
+    </g>
+    <!-- Concentric arcs — complete rings from top edge to right edge -->
+    <g stroke-width="1.4" opacity="0.98">
+      <path d="M-42 0 Q-40 22 -22 38 T0 42"/>
+      <path d="M-84 0 Q-80 44 -46 76 T0 84"/>
+      <path d="M-126 0 Q-120 66 -70 114 T0 126"/>
+      <path d="M-168 0 Q-160 88 -94 152 T0 168"/>
+      <path d="M-210 0 Q-200 110 -118 190 T0 210"/>
+      <path d="M-252 0 Q-240 132 -142 228 T0 252"/>
+      <path d="M-294 0 Q-280 154 -166 266 T0 294"/>
+    </g>
+  </g>
+
+  <!-- Pendulum: silk + spider swings left / right -->
+  <g>
+    <animateTransform
+      attributeName="transform"
+      type="rotate"
+      values="-11 188 118; 11 188 118; -11 188 118"
+      keyTimes="0; 0.5; 1"
+      dur="3.6s"
+      repeatCount="indefinite"
+      calcMode="spline"
+      keySplines="0.45 0.05 0.55 0.95; 0.45 0.05 0.55 0.95"
+    />
+    <!-- Silk thread -->
+    <path d="M188 118 L188 300" stroke="#f5f7fc" stroke-width="1.7" stroke-linecap="round" opacity="1"/>
+    <!-- Spider — brighter outline, larger body -->
+    <g transform="translate(188 300)">
+      <ellipse cx="0" cy="-4" rx="16" ry="19" fill="#0e1218" stroke="#ffffff" stroke-width="1.85"/>
+      <ellipse cx="0" cy="14" rx="11" ry="11.5" fill="#0a0e14" stroke="#ffffff" stroke-width="1.55"/>
+      <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none">
+        <path d="M-9 -12 C-30 -30 -38 -14 -50 -32"/>
+        <path d="M-10 -2 C-34 -12 -42 6 -56 -6"/>
+        <path d="M-9 8 C-32 16 -38 34 -54 30"/>
+        <path d="M-7 16 C-22 32 -26 48 -42 50"/>
+        <path d="M9 -12 C30 -30 38 -14 50 -32"/>
+        <path d="M10 -2 C34 -12 42 6 56 -6"/>
+        <path d="M9 8 C32 16 38 34 54 30"/>
+        <path d="M7 16 C22 32 26 48 42 50"/>
+      </g>
+      <circle cx="-4" cy="17" r="2.4" fill="#ff4a1a"/>
+      <circle cx="4" cy="17" r="2.4" fill="#ff4a1a"/>
+    </g>
+  </g>
+</svg>
