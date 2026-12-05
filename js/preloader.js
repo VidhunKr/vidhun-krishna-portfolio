@@ -98,7 +98,6 @@
       });
 
       tl.to(".preloader__progress-wrap", { autoAlpha: 0, y: 8, duration: 0.3 }, 0)
-        .to(".preloader__brand", { autoAlpha: 0, y: -10, duration: 0.35 }, 0.02)
         .to(".preloader__orbit", { autoAlpha: 0, scale: 1.12, stagger: 0.03, duration: 0.4 }, 0.04)
         .to([".preloader__pulse", ".preloader__shine"], { autoAlpha: 0, duration: 0.22 }, 0.05);
 

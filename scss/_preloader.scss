@@ -208,46 +208,6 @@
     }
   }
 
-  &__brand {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
-  &__eyebrow {
-    font-size: 0.65rem;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: rgba(160, 185, 255, 0.7);
-    margin-bottom: 0.7rem;
-  }
-
-  &__name {
-    font-family: $font-display;
-    font-size: clamp(1.05rem, 2.8vw, 1.35rem);
-    font-weight: 700;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    color: $text-primary;
-    margin-bottom: 0.55rem;
-  }
-
-  &__role {
-    font-family: $font-body;
-    font-size: 0.72rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: $accent;
-    margin-bottom: 0.7rem;
-  }
-
-  &__caption {
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: $text-muted;
-    margin-bottom: 2rem;
-  }
-
   &__progress-wrap {
     width: min(260px, 78vw);
     margin: 0 auto;
@@ -406,10 +366,6 @@ body.is-ready {
     animation: pulse-ring 2.4s $ease 0.8s infinite;
   }
 
-  .preloader__brand {
-    animation: fade-up-soft 0.9s $ease 0.5s forwards;
-  }
-
   .preloader__progress-wrap {
     animation: fade-up-soft 0.8s $ease 0.65s forwards;
   }
@@ -510,7 +466,6 @@ body.is-ready {
 @media (prefers-reduced-motion: reduce) {
   .preloader__ambient,
   .preloader__logo-wrap,
-  .preloader__brand,
   .preloader__progress-wrap,
   .preloader__shine::before,
   .preloader__orbit,
